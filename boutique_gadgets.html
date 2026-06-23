@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechDrop – Gadgets High-Tech</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+:root {
+  --noir: #0A0A0F;
+  --dark: #13131A;
+  --card: #1A1A25;
+  --bleu: #4F8EFF;
+  --cyan: #00E5FF;
+  --gris: #8888AA;
+  --blanc: #F0F0FF;
+  --border: rgba(79,142,255,0.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--noir);
+  color: var(--blanc);
+  overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+  background: rgba(10,10,15,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--bleu), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo span { font-size: 0.65rem; display: block; color: var(--gris); -webkit-text-fill-color: var(--gris); font-family: 'Space Grotesk', sans-serif; letter-spacing: 3px; font-weight: 500; }
+
+nav { display: flex; gap: 20px; align-items: center; }
+nav a { color: var(--gris); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+nav a:hover { color: var(--blanc); }
+
+.cart-btn {
+  background: linear-gradient(135deg, var(--bleu), var(--cyan));
+  color: var(--noir);
+  border: none;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* HERO */
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(79,142,255,0.12) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+  top: 20%; right: 10%;
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 700px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(79,142,255,0.1);
+  border: 1px solid rgba(79,142,255,0.3);
+  color: var(--cyan);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  padding: 7px 16px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.hero h1 .gradient {
+  background: linear-gradient(135deg, var(--bleu), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--gris);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--bleu), var(--cyan));
+  color: var(--noir);
+  padding: 14px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(79,142,255,0.3); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--blanc);
+  padding: 14px 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: border-color 0.2s;
+}
+
+.btn-outline:hover { border-color: var(--bleu); }
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--dark);
+}
+
+.stat {
+  padding: 28px 20px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; }
+.stat strong { display: block; font-family: 'Syne', sans-serif; font-size: 1.8rem; background: linear-gradient(135deg, var(--bleu), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat span { font-size: 0.75rem; color: var(--gris); letter-spacing: 1px; margin-top: 4px; display: block; }
+
+/* SECTION */
+.section { padding: 70px 24px; max-width: 1200px; margin: 0 auto; }
+
+.section-header { margin-bottom: 40px; }
+.section-label { font-size: 0.7rem; letter-spacing: 3px; color: var(--cyan); font-weight: 600; margin-bottom: 10px; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; }
+.section-sub { color: var(--gris); margin-top: 8px; }
+
+/* CATEGORIES */
+.cats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.cat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--gris);
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.cat:hover, .cat.active {
+  background: rgba(79,142,255,0.15);
+  border-color: var(--bleu);
+  color: var(--blanc);
+}
+
+/* PRODUCTS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.product:hover { transform: translateY(-4px); border-color: rgba(79,142,255,0.4); }
+
+.product-img {
+  height: 180px;
+  background: linear-gradient(135deg, #1A1A2E, #16213E);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  position: relative;
+}
+
+.badge-hot {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: linear-gradient(135deg, #FF4444, #FF8800);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  letter-spacing: 1px;
+}
+
+.badge-new {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: linear-gradient(135deg, var(--bleu), var(--cyan));
+  color: var(--noir);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  letter-spacing: 1px;
+}
+
+.product-body { padding: 18px; }
+
+.product-cat { font-size: 0.7rem; color: var(--cyan); letter-spacing: 2px; font-weight: 600; margin-bottom: 6px; }
+.product-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.product-desc { font-size: 0.82rem; color: var(--gris); line-height: 1.6; margin-bottom: 16px; }
+
+.product-footer { display: flex; justify-content: space-between; align-items: center; }
+
+.prices { display: flex; flex-direction: column; }
+.price-main { font-size: 1.3rem; font-weight: 700; color: var(--blanc); }
+.price-margin { font-size: 0.72rem; color: #44FF88; font-weight: 600; }
+
+.add-btn {
+  background: linear-gradient(135deg, var(--bleu), var(--cyan));
+  color: var(--noir);
+  border: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: transform 0.2s;
+}
+
+.add-btn:hover { transform: scale(1.05); }
+
+/* COMMENT ÇA MARCHE */
+.how {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 70px 24px;
+}
+
+.how-inner { max-width: 1000px; margin: 0 auto; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.step-num {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--bleu), var(--cyan));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--noir);
+  margin: 0 auto 16px;
+}
+
+.step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.step p { font-size: 0.82rem; color: var(--gris); line-height: 1.6; }
+
+/* PANIER */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 150; backdrop-filter: blur(4px); }
+.overlay.open { display: block; }
+
+.cart-modal {
+  display: none;
+  position: fixed;
+  right: 0; top: 0;
+  width: 380px;
+  height: 100vh;
+  background: var(--dark);
+  border-left: 1px solid var(--border);
+  z-index: 200;
+  flex-direction: column;
+}
+
+.cart-modal.open { display: flex; }
+
+.cart-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-head h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; }
+.close-btn { background: none; border: none; color: var(--gris); font-size: 1.4rem; cursor: pointer; }
+
+.cart-body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+
+.cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+
+.ci-emoji { font-size: 2.2rem; }
+.ci-info { flex: 1; }
+.ci-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.ci-price { color: var(--cyan); font-weight: 700; font-size: 0.95rem; }
+.ci-qty { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.qty-btn { background: var(--card); border: 1px solid var(--border); color: var(--blanc); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+.cart-foot {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.total-row { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
+.total-row span:last-child { color: var(--cyan); }
+
+.pay-paypal {
+  width: 100%;
+  background: linear-gradient(135deg, var(--bleu), var(--cyan));
+  color: var(--noir);
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  margin-bottom: 10px;
+}
+
+.pay-virement {
+  width: 100%;
+  background: transparent;
+  color: var(--blanc);
+  border: 1px solid var(--border);
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.empty { text-align: center; padding: 50px 0; color: var(--gris); }
+.empty span { font-size: 3rem; display: block; margin-bottom: 12px; }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--blanc);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 300;
+  transition: transform 0.3s;
+  white-space: nowrap;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* FOOTER */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+footer .logo-f { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; background: linear-gradient(90deg, var(--bleu), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; display: block; }
+
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .cart-modal { width: 100%; }
+  nav a:not(.cart-btn) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TechDrop<span>GADGETS HIGH-TECH</span></div>
+  <nav>
+    <a href="#produits">Produits</a>
+    <a href="#comment">Comment ça marche</a>
+    <button class="cart-btn" onclick="toggleCart()">🛒 (<span id="cnt">0</span>)</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⚡ LIVRAISON MONDIALE · PAIEMENT SÉCURISÉ</div>
+    <h1>Les gadgets qui <span class="gradient">changent tout</span></h1>
+    <p>Découvrez notre sélection de gadgets high-tech innovants, livrés partout dans le monde. Qualité garantie, prix imbattables.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('produits').scrollIntoView({behavior:'smooth'})">Voir les produits</button>
+      <button class="btn-outline" onclick="document.getElementById('comment').scrollIntoView({behavior:'smooth'})">Comment ça marche</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><strong>500+</strong><span>CLIENTS</span></div>
+  <div class="stat"><strong>48h</strong><span>LIVRAISON EU</span></div>
+  <div class="stat"><strong>4.9★</strong><span>SATISFACTION</span></div>
+  <div class="stat"><strong>100%</strong><span>SÉCURISÉ</span></div>
+</div>
+
+<!-- PRODUITS -->
+<div class="section" id="produits">
+  <div class="section-header">
+    <div class="section-label">CATALOGUE</div>
+    <h2 class="section-title">Nos meilleurs gadgets</h2>
+    <p class="section-sub">Sélectionnés pour leur qualité et leur rapport qualité/prix</p>
+  </div>
+
+  <div class="cats">
+    <div class="cat active" onclick="filter('tous',this)">Tous</div>
+    <div class="cat" onclick="filter('lumiere',this)">💡 Éclairage</div>
+    <div class="cat" onclick="filter('projection',this)">📽️ Projection</div>
+    <div class="cat" onclick="filter('montre',this)">⌚ Montres</div>
+    <div class="cat" onclick="filter('energie',this)">🔋 Énergie</div>
+    <div class="cat" onclick="filter('creation',this)">✏️ Création</div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- COMMENT ÇA MARCHE -->
+<div class="how" id="comment">
+  <div class="how-inner">
+    <div class="section-label">PROCESSUS</div>
+    <h2 class="section-title">Comment commander</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Choisissez</h3>
+        <p>Parcourez notre catalogue et ajoutez vos gadgets préférés au panier.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Payez</h3>
+        <p>Paiement sécurisé via PayPal ou virement bancaire.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>On expédie</h3>
+        <p>Votre commande est envoyée directement depuis notre fournisseur.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Vous recevez</h3>
+        <p>Livraison à domicile partout dans le monde sous 7 à 21 jours.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="logo-f">TechDrop</span>
+  ✉️ contact@techdrop.shop · 🌍 Livraison mondiale<br><br>
+  © 2026 TechDrop – Tous droits réservés
+</footer>
+
+<!-- OVERLAY + PANIER -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-modal" id="cart">
+  <div class="cart-head">
+    <h3>🛒 Mon panier</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="empty"><span>🛒</span>Votre panier est vide</div>
+  </div>
+  <div class="cart-foot" id="cart-foot" style="display:none">
+    <div class="total-row"><span>Total</span><span id="total">0€</span></div>
+    <button class="pay-paypal" onclick="payPaypal()">💳 Payer avec PayPal</button>
+    <button class="pay-virement" onclick="payVirement()">🏦 Payer par virement</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  { id:1, name:"Lampe LED Magnétique", desc:"Rechargeable USB, orientable à 360°. Idéale pour le bureau, camping, voiture.", price:24.99, buy:3, emoji:"💡", cat:"lumiere", badge:"hot" },
+  { id:2, name:"Mini Projecteur Portable", desc:"HD 1080p, Bluetooth, batterie intégrée 4h. Transformez n'importe quel mur en cinéma.", price:59.99, buy:15, emoji:"📽️", cat:"projection", badge:"hot" },
+  { id:3, name:"Montre Connectée Sport", desc:"Suivi santé, GPS, 7 jours d'autonomie. Compatible iOS & Android.", price:39.99, buy:8, emoji:"⌚", cat:"montre", badge:"new" },
+  { id:4, name:"Chargeur Solaire 20000mAh", desc:"Panneau solaire + batterie géante. Charge 3 appareils simultanément.", price:29.99, buy:5, emoji:"☀️", cat:"energie", badge:"hot" },
+  { id:5, name:"Stylo Graveur Électrique", desc:"Grave sur bois, métal, plastique, verre. Idéal pour personnaliser vos objets.", price:24.99, buy:4, emoji:"✏️", cat:"creation", badge:"new" },
+  { id:6, name:"Lampe Lune 3D", desc:"Réplique de la Lune en 3D, 16 couleurs LED. Télécommande incluse.", price:34.99, buy:6, emoji:"🌙", cat:"lumiere", badge:"new" },
+  { id:7, name:"Écouteurs Sans Fil Pro", desc:"Réduction de bruit active, 30h d'autonomie, son cristallin.", price:44.99, buy:10, emoji:"🎧", cat:"creation", badge:"hot" },
+  { id:8, name:"Batterie Externe Magnétique", desc:"Compatible MagSafe, ultra-fine 5mm, charge sans fil 15W.", price:34.99, buy:7, emoji:"🔋", cat:"energie", badge:"new" },
+];
+
+let cart = [];
+let currentFilter = 'tous';
+
+function renderGrid(f) {
+  const list = f === 'tous' ? products : products.filter(p => p.cat === f);
+  document.getElementById('grid').innerHTML = list.map(p => {
+    const margin = (p.price - p.buy).toFixed(0);
+    const badgeHTML = p.badge === 'hot'
+      ? '<div class="badge-hot">🔥 POPULAIRE</div>'
+      : '<div class="badge-new">✨ NOUVEAU</div>';
+    return `
+    <div class="product">
+      <div class="product-img">${p.emoji}${badgeHTML}</div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat.toUpperCase()}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="prices">
+            <div class="price-main">${p.price.toFixed(2)}€</div>
+            <div class="price-margin">+${margin}€ marge</div>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">+ Ajouter</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filter(cat, el) {
+  document.querySelectorAll('.cat').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderGrid(cat);
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const ex = cart.find(x => x.id === id);
+  if (ex) ex.qty++;
+  else cart.push({...p, qty:1});
+  updateCart();
+  showToast(`${p.emoji} ${p.name} ajouté !`);
+}
+
+function updateCart() {
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cnt').textContent = count;
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  document.getElementById('total').textContent = total.toFixed(2)+'€';
+  const body = document.getElementById('cart-body');
+  const foot = document.getElementById('cart-foot');
+  if (!cart.length) {
+    body.innerHTML = '<div class="empty"><span>🛒</span>Votre panier est vide</div>';
+    foot.style.display = 'none';
+  } else {
+    foot.style.display = 'block';
+    body.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="ci-emoji">${i.emoji}</div>
+        <div class="ci-info">
+          <div class="ci-name">${i.name}</div>
+          <div class="ci-price">${(i.price*i.qty).toFixed(2)}€</div>
+          <div class="ci-qty">
+            <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+            <span>${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function changeQty(id, d) {
+  const i = cart.find(x => x.id===id);
+  if (!i) return;
+  i.qty += d;
+  if (i.qty <= 0) cart = cart.filter(x => x.id!==id);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cart').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+function payPaypal() {
+  if (!cart.length) return;
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0).toFixed(2);
+  const items = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
+  const note = encodeURIComponent(`Commande TechDrop: ${items} - Total: ${total}€`);
+  window.open(`https://www.paypal.com/paypalme/djameneibrahim/${total}EUR?note=${note}`, '_blank');
+  showToast('🚀 Redirection vers PayPal...');
+  cart = []; updateCart(); toggleCart();
+}
+
+function payVirement() {
+  if (!cart.length) return;
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0).toFixed(2);
+  const items = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
+  alert(`🏦 Virement bancaire\n\nBénéficiaire : DJAMENE Ibrahim\nIBAN : FR76 1759 8000 0100 0085 6781 719\n\nMontant : ${total}€\nRéférence : ${items}\n\nEnvoyez votre confirmation de virement par email à contact@techdrop.shop`);
+  cart = []; updateCart(); toggleCart();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+renderGrid('tous');
+</script>
+</body>
+</html>
